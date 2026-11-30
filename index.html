@@ -93,7 +93,43 @@
       @media (prefers-color-scheme: dark) {
         .hero { background: linear-gradient(180deg, #06222b 0%, #0a3642 80%, #0d4a59 100%); }
       }
-      .hero-inner { position: relative; z-index: 2; padding: 44px 0 92px; }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(24px, 4vw, 58px);
+        align-items: start;
+        padding: 44px 20px 76px;
+      }
+      .hero-inner > .site-line,
+      .hero-inner > h1,
+      .hero-inner > .lede,
+      .hero-inner > .hero-actions { grid-column: 1; }
+      .hero-photos { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+      .hero-photo-pair { position: relative; padding: 0 6% 10% 0; }
+      .hero-photo-pair img { display: block; width: 100%; height: auto; border-radius: 16px; }
+      .hero-photo-pair img + img {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 39%;
+        border: 3px solid #eaf2ed;
+        border-radius: 10px;
+      }
+      .hero-photos figcaption {
+        margin-top: 8px;
+        font: 12px/1.4 system-ui, sans-serif;
+        text-align: right;
+      }
+      @media (max-width: 740px) {
+        .hero-inner { display: flex; flex-direction: column; padding: 22px 20px 64px; }
+        .hero .hero-inner h1 { margin: 10px 0 14px; }
+        .hero-photos { width: 100%; max-width: 460px; align-self: flex-start; }
+        .hero-photo-pair { padding-bottom: 5%; }
+        .hero-photo-pair img:first-child { aspect-ratio: 2.2; object-fit: cover; }
+        .hero .hero-inner .lede { margin-top: 16px; }
+      }
       .hero .site-line {
         display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
         font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
@@ -411,6 +447,13 @@
       <div class="wrap hero-inner">
         <div class="site-line"><span>mistylakecondo.com</span><span class="dot"></span><span>Miami Gardens · Florida</span></div>
         <h1>Misty Lake Homes for Sale</h1>
+        <figure class="hero-photos">
+          <div class="hero-photo-pair">
+            <img src="/assets/misty-lake-entrance.webp" width="1080" height="718" alt="Misty Lake entrance and exterior staircase" fetchpriority="high" />
+            <img src="/assets/misty-lake-walkway.webp" width="440" height="293" alt="Second view of the exterior walkway" />
+          </div>
+          <figcaption>AI-enhanced exterior views</figcaption>
+        </figure>
         <p class="lede">Every home currently on the market at <strong>Misty Lake Condominiums</strong> — the lakefront community off NW 214th Street in Miami Gardens, minutes from Hard Rock Stadium. Browse all three neighborhoods in one place: <strong>Misty Lake North</strong>, <strong>Misty Lake South</strong> and <strong>McArthur Park Misty Lake</strong>.</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#listings">See the homes</a>
